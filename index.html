@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QA Python Lab</title>
+<meta name="description" content="Learn Python by answering real call-centre QA questions, with real Python running in your browser on made-up data.">
+<style>
+/* Same look as the other tools: gray for context, blue for the answer, teal for the tool itself. */
+:root{
+  --bg:#ffffff; --ink:#1f2933; --ink2:#52606d; --ink3:#5a6673; --line:#e4e7eb; --soft:#f5f7fa;
+  --ctx:#a7b1bc; --teal:#0b6e72; --teal-bg:#e2f3f2; --blue:#1756a9; --blue-bg:#e6eefa;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --mono:ui-monospace,Consolas,"Cascadia Mono",monospace; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#10181d; --ink:#e6edf1; --ink2:#aab7c2; --ink3:#8e9ba6; --line:#26343d; --soft:#16222a;
+  --ctx:#5f6d79; --teal:#4fc4bd; --teal-bg:#123232; --blue:#7cb1ff; --blue-bg:#172a45; color-scheme:dark;}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font)}
+.wrap{max-width:980px;margin:0 auto;padding:32px 20px 60px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px}
+h2{font-size:20px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:15px}
+.step{font-size:13px;font-weight:700;color:var(--teal);letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+section{margin-top:28px}
+code,.mono{font-family:var(--mono);font-size:.92em}
+p code,li code,.teach code,.hint code{background:var(--soft);padding:1px 5px;border-radius:4px}
+.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:7px 14px;cursor:pointer}
+.btn:hover{border-color:var(--teal);color:var(--teal)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:var(--bg);font-weight:600}
+.btn.primary:hover{opacity:.9;color:var(--bg)}
+.btn.quiet{border-color:transparent;background:transparent;color:var(--ink3)}
+.btn.quiet:hover{border-color:var(--line);color:var(--teal)}
+.btn:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lessons{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lessons button{font:inherit;font-size:14px;min-width:38px;height:38px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink2);cursor:pointer}
+.lessons button[aria-current="step"]{border:2px solid var(--teal);color:var(--teal);font-weight:700}
+.lessons button.done{background:var(--teal-bg);color:var(--teal);border-color:transparent}
+.teach{border-left:3px solid var(--teal);padding:2px 0 2px 14px;color:var(--ink2);font-size:15px}
+.teach p{margin:6px 0}
+.teach pre{background:var(--soft);border-radius:6px;padding:8px 10px;font:14px/1.5 var(--mono);color:var(--ink);overflow-x:auto;margin:6px 0}
+.task{font-size:17px;font-weight:600;margin:14px 0 8px}
+textarea{width:100%;min-height:170px;font:15px/1.5 var(--mono);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;resize:vertical;tab-size:4}
+.meta{font-size:13px;color:var(--ink3);margin-top:6px}
+.msg{margin-top:12px;font-size:15px}
+.msg.err{color:var(--blue);font-weight:600}
+.msg .take{font-size:19px;font-weight:700;color:var(--blue);margin:0 0 4px}
+.hint{color:var(--ink2);font-size:15px;margin-top:8px;padding-left:12px;border-left:3px solid var(--ctx)}
+.hint pre{background:var(--soft);border-radius:6px;padding:6px 10px;font:14px/1.5 var(--mono);color:var(--ink);overflow-x:auto;margin:4px 0}
+.outbox{margin-top:10px}
+.outbox .label{font-size:13px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em}
+pre.out{background:var(--soft);border-radius:6px;padding:10px 12px;font:14px/1.5 var(--mono);color:var(--ink);max-height:320px;overflow:auto;white-space:pre-wrap;margin:4px 0 0}
+.loading{color:var(--ink2);font-size:15px;margin-top:16px;padding-left:12px;border-left:3px solid var(--teal)}
+details summary{cursor:pointer;font-weight:700;color:var(--teal)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px 18px;font-size:14px;color:var(--ink2);margin-top:8px}
+.fields code{color:var(--ink);background:none;padding:0}
+.foot{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink3);font-size:13px;text-align:center;line-height:1.6}
+.foot a,.sub a,.teach a,.msg a{color:var(--teal)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>QA Python Lab</h1>
+  <div class="sub">Learn Python by answering real call-centre QA questions. Real Python runs right in your browser, on made-up data, so you can't break anything.</div>
+
+  <p class="loading" id="loading" role="status">Starting Python… The first time can take a few seconds, because Python itself is loading into your browser.</p>
+
+  <section>
+    <div class="step">Lessons</div>
+    <div class="lessons" id="lessonNav" role="list"></div>
+    <div class="meta" id="progress"></div>
+  </section>
+
+  <section>
+    <div class="step" id="lessonNum"></div>
+    <h2 id="lessonTitle"></h2>
+    <div class="teach" id="teach"></div>
+    <p class="task" id="task"></p>
+    <label for="code" class="sr">Your Python code</label>
+    <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="codeTip"></textarea>
+    <div class="meta" id="codeTip">The Tab key adds 4 spaces, which Python uses to group lines. To move out of the box with the keyboard, press Esc, then Tab. Ctrl + Enter checks your answer.</div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn primary" id="check" disabled>Check my answer</button>
+      <button class="btn" id="run" disabled>Just run it</button>
+      <button class="btn quiet" id="hintBtn">Give me a hint</button>
+    </div>
+    <div id="hints"></div>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    <div class="outbox" id="outbox" hidden><div class="label">What your code printed</div><pre class="out" id="out"></pre></div>
+    <div class="row" style="margin-top:14px;justify-content:space-between">
+      <button class="btn quiet" id="prev">← Previous lesson</button>
+      <button class="btn" id="next">Next lesson →</button>
+    </div>
+  </section>
+
+  <section>
+    <details>
+      <summary>The data: a list called <code>calls</code></summary>
+      <div class="sub" style="margin-top:8px;font-size:14px">Every lesson starts with <code>calls</code>, a list of 720 made-up calls. Each call is a dictionary, so you get a value with <code>c['call_type']</code>. Agents are ID numbers only: no names and no real customers. The same data is also saved as a file at <code>/data/calls.csv</code>, and it matches the <a href="../qa-sql-lab/">QA SQL Lab</a> exactly.</div>
+      <div class="fields">
+        <div><code>call_id</code>: call number</div><div><code>call_date</code>: date, as text</div><div><code>week</code>: 1 to 12</div>
+        <div><code>agent_id</code>: agent ID</div><div><code>team</code>: Team A, B or C</div><div><code>tenure_band</code>: time in the role</div>
+        <div><code>call_type</code>: type of call</div><div><code>handle_secs</code>: call length in seconds</div><div><code>resolved</code>: 1 pass, 0 fail</div>
+        <div><code>empathy</code>, <code>hold_updates</code>: 1 or 0</div><div><code>accuracy</code>, <code>compliance</code>: 1 or 0</div><div><code>csat</code>: 1 to 5, or <code>None</code> if no survey</div>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <details>
+      <summary>Python cheat sheet</summary>
+      <div class="sub" style="font-size:15px">
+        <p><code>x = 5</code> stores a value. <code>print(x)</code> shows it.</p>
+        <p><code>[1, 2, 3]</code> is a list. <code>len(my_list)</code> counts its items. <code>my_list[:5]</code> takes the first 5.</p>
+        <p><code>for c in calls:</code> repeats the indented lines for every call.</p>
+        <p><code>if x == 0:</code> runs the indented lines only when it's true. Use <code>==</code> to compare and <code>=</code> to store.</p>
+        <p><code>{'a': 1}</code> is a dictionary. <code>d.get(k, 0)</code> gets a value, or 0 if it's missing.</p>
+        <p><code>sum(...)</code>, <code>min(...)</code>, <code>max(...)</code> and <code>round(x, 1)</code> do what they say.</p>
+        <p><code>def name(arg):</code> makes your own function. <code>return</code> gives back the answer.</p>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <div class="row"><button class="btn quiet" id="restart">Restart Python</button><span class="meta" style="margin:0">Something stuck? This starts Python fresh. Your code and progress stay.</span></div>
+  </section>
+
+  <footer class="foot">
+    <p>Everything runs in your browser. Your code and progress are saved only on this device, and never sent anywhere: no account, no cookies, no analytics, no tracking. <button class="btn quiet" id="clear" style="font-size:12px;padding:2px 8px">Erase my progress</button></p>
+    <p>The site is hosted on GitHub Pages, and GitHub may log visitors' IP addresses for security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a>.</p>
+    <p>Python runs on Pyodide (Mozilla Public License 2.0), bundled with this page, with the Python standard library (Python Software Foundation License). Licence texts are in <a href="vendor/pyodide/NOTICE.txt">vendor/pyodide</a>. "Python" is a registered trademark of the Python Software Foundation; this is an independent learning project, not affiliated with it. All data is made up.</p>
+    <p>Made by Sasha Gunn · Built with Claude · MIT License</p>
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+const KEY='qa-python-lab-v1',TIMEOUT=5000;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const pre=s=>`<pre>${esc(s)}</pre>`;
+
+// ----- Lessons -----
+// Each check is Python. It compares your answer with the right answer worked out from a fresh copy
+// of the data (_ref()), and returns _result(ok, why, value).
+const L=[
+ {t:'Print and variables',teach:`<p>A <b>variable</b> is a name for a value. <code>=</code> stores the value, and <code>print()</code> shows it.</p>${pre("score = 92\nprint(score)")}`,
+  task:'Make a variable called score with the value 87, then print it.',start:'score = \nprint(score)\n',
+  check:`_ok = 'score' in globals() and score == 87
+_result(_ok, '' if _ok else 'Make a variable called score that equals 87.')`,
+  hints:['Put 87 after the = sign.','score = 87\nprint(score)'],take:()=>'A variable is a labelled box for a value. Every analysis starts with one.'},
+ {t:'Lists',teach:`<p>A <b>list</b> holds several values in order, inside square brackets. <code>len()</code> counts how many there are.</p>${pre("weeks = [1, 2, 3]\nprint(len(weeks))")}`,
+  task:'Make a list called rates with the pass rates 78, 80, 82 and 87. Then print how many items it has, using len().',start:'rates = []\nprint(len(rates))\n',
+  check:`_ok = 'rates' in globals() and rates == [78, 80, 82, 87]
+_result(_ok, '' if _ok else 'rates should be exactly [78, 80, 82, 87], in that order.')`,
+  hints:['Put the four numbers inside the brackets, separated by commas.','rates = [78, 80, 82, 87]\nprint(len(rates))'],take:()=>'A list keeps values in order, like a week of pass rates in a report.'},
+ {t:'Loops',teach:`<p>A <b>for loop</b> repeats the indented lines once for every item. <code>calls[:5]</code> means "the first 5 calls". Each call is a dictionary, so <code>c['call_type']</code> gets its type.</p>${pre("for c in calls[:3]:\n    print(c['week'])")}`,
+  task:'Use a for loop to print the call_type of each of the first 5 calls, one per line.',start:'for c in calls[:5]:\n    \n',
+  check:`_result(True, '', [c['call_type'] for c in _ref()[:5]])`,compareOut:true,
+  hints:['Inside the loop, print the call_type of c. Keep the 4 spaces at the start of the line.',"for c in calls[:5]:\n    print(c['call_type'])"],take:()=>'Loops let you look at every call without copying anything by hand.'},
+ {t:'If and counting',teach:`<p><code>if</code> runs the indented lines only when something is true. Use <code>==</code> to compare (one <code>=</code> stores a value, two compare). <code>+= 1</code> adds one to a counter.</p>${pre("long_calls = 0\nfor c in calls:\n    if c['handle_secs'] > 900:\n        long_calls += 1")}`,
+  task:'Count how many calls failed "resolved" (where resolved is 0). Store the number in failed.',start:'failed = 0\nfor c in calls:\n    \n',
+  check:`_exp = sum(1 for c in _ref() if c['resolved'] == 0)
+_ok = 'failed' in globals() and failed == _exp
+_result(_ok, '' if _ok else 'Count only the calls where resolved == 0.', _exp)`,
+  hints:["Inside the loop: if c['resolved'] == 0: then add one to failed on the next line, indented 8 spaces.","failed = 0\nfor c in calls:\n    if c['resolved'] == 0:\n        failed += 1"],take:v=>`${v} of the 720 calls failed "resolved".`},
+ {t:'Averages',teach:`<p><code>sum()</code> adds up a list of numbers and <code>len()</code> counts them, so <code>sum(x) / len(x)</code> is the average. Since resolved is 1 or 0, its average is the pass rate. <code>round(x, 1)</code> keeps one decimal place.</p>${pre("lengths = [c['handle_secs'] for c in calls]\nprint(sum(lengths) / len(lengths))")}`,
+  task:'Work out the "resolved" pass rate as a percentage, rounded to 1 decimal place. Store it in pass_pct.',start:"resolved = [c['resolved'] for c in calls]\npass_pct = \nprint(pass_pct)\n",
+  check:`_r = [c['resolved'] for c in _ref()]
+_exp = round(sum(_r) / len(_r) * 100, 1)
+_ok = 'pass_pct' in globals() and isinstance(pass_pct, (int, float)) and abs(pass_pct - _exp) < 0.05
+_why = '' if _ok else ('Is it a percentage? Multiply by 100.' if 'pass_pct' in globals() and isinstance(pass_pct, (int, float)) and abs(pass_pct * 100 - _exp) < 0.5 else 'Average the resolved list, multiply by 100, then round to 1 decimal.')
+_result(_ok, _why, _exp)`,
+  hints:['The average is sum(resolved) / len(resolved). Then multiply by 100 and round.','pass_pct = round(sum(resolved) / len(resolved) * 100, 1)'],take:v=>`Overall, ${v}% of calls were fully resolved. That's the same answer as in the SQL Lab.`},
+ {t:'Dictionaries',teach:`<p>A <b>dictionary</b> pairs keys with values, like a mini table: <code>{'Technical': 175}</code>. <code>d.get(key, 0)</code> gets a value, or 0 if the key isn't there yet. That's handy for counting.</p>${pre("teams = {}\nfor c in calls:\n    teams[c['team']] = teams.get(c['team'], 0) + 1")}`,
+  task:'Count the calls of each call_type in a dictionary called counts.',start:'counts = {}\nfor c in calls:\n    \nprint(counts)\n',
+  check:`_exp = {}
+for _c in _ref():
+    _exp[_c['call_type']] = _exp.get(_c['call_type'], 0) + 1
+_ok = 'counts' in globals() and isinstance(counts, dict) and dict(counts) == _exp
+_top = max(_exp, key=_exp.get)
+_result(_ok, '' if _ok else 'Each call_type should be a key, with how many calls it has as the value.', [_top, _exp[_top]])`,
+  hints:["Inside the loop, add one to counts for this call's call_type, using counts.get(..., 0) + 1.","counts[c['call_type']] = counts.get(c['call_type'], 0) + 1"],take:v=>`${v[0]} is the most common call type, with ${v[1]} calls.`},
+ {t:'Functions',teach:`<p><code>def</code> makes your own <b>function</b>: a reusable recipe. Whatever comes after <code>return</code> is the answer it gives back.</p>${pre("def average(numbers):\n    return sum(numbers) / len(numbers)\n\nprint(average([2, 4, 6]))")}`,
+  task:'Write a function pass_rate(call_list) that returns the share of calls in call_list where resolved is 1, as a number between 0 and 1.',start:"def pass_rate(call_list):\n    \n\nprint(pass_rate(calls))\n",
+  check:`_ok = False
+_why = 'Make a function called pass_rate that takes one list of calls.'
+if 'pass_rate' in globals() and callable(pass_rate):
+    try:
+        _t = pass_rate([{'resolved': 1}, {'resolved': 0}])
+        _a = pass_rate(_ref())
+        _r = [c['resolved'] for c in _ref()]
+        _ok = abs(_t - 0.5) < 1e-9 and abs(_a - sum(_r) / len(_r)) < 1e-9
+        _why = '' if _ok else 'It should return a number between 0 and 1. For two calls, one passed and one failed, it should give 0.5.'
+    except Exception as _e:
+        _why = 'Your function stopped with an error when tested: ' + str(_e)
+_result(_ok, _why)`,
+  hints:["Inside the function, work out the average of c['resolved'] for every c in call_list, and return it.","def pass_rate(call_list):\n    resolved = [c['resolved'] for c in call_list]\n    return sum(resolved) / len(resolved)"],take:()=>'Now you can reuse pass_rate() for any group of calls, like one team, one week or one call type.'},
+ {t:'Find the lowest',teach:`<p><code>min()</code> finds the smallest value. With a dictionary, <code>min(d, key=d.get)</code> gives the <b>key</b> whose value is smallest. A list comprehension like <code>[c for c in calls if ...]</code> picks out just some calls.</p>${pre("payments = [c for c in calls if c['call_type'] == 'Payment issue']")}`,
+  task:'Make rates: a dictionary of the "resolved" pass rate for each call_type (between 0 and 1). Then put the call type with the lowest rate in lowest.',start:"types = set(c['call_type'] for c in calls)\nrates = {}\nfor t in types:\n    group = [c for c in calls if c['call_type'] == t]\n    rates[t] = \n\nlowest = \nprint(lowest, rates[lowest])\n",
+  check:`_g = {}
+for _c in _ref():
+    _g.setdefault(_c['call_type'], []).append(_c['resolved'])
+_rates = {k: sum(v) / len(v) for k, v in _g.items()}
+_exp = min(_rates, key=_rates.get)
+_ok = 'lowest' in globals() and lowest == _exp
+_result(_ok, '' if _ok else 'Check your rates first: each should be the average of resolved for that call type.', [_exp, round(_rates[_exp] * 100, 1)])`,
+  hints:["rates[t] is the average of c['resolved'] over the group. Then lowest = min(rates, key=rates.get).","rates[t] = sum(c['resolved'] for c in group) / len(group)\nlowest = min(rates, key=rates.get)"],take:v=>`${v[0]} calls fail "resolved" most often, passing only ${v[1]}% of the time. That's where to look first.`},
+ {t:'Read a CSV file',teach:`<p>Real data usually comes as a file. The <code>csv</code> module reads it. <code>csv.DictReader</code> turns each row into a dictionary. Values from a file are <b>text</b>, so use <code>int()</code> before doing maths with them.</p>${pre("import csv\nwith open('/data/calls.csv') as f:\n    rows = list(csv.DictReader(f))\nprint(rows[0]['call_type'])")}`,
+  task:'Read /data/calls.csv with the csv module. Store the number of data rows in rows_read, and the total of handle_secs (as a whole number) in total_secs.',start:"import csv\n\nwith open('/data/calls.csv') as f:\n    rows = list(csv.DictReader(f))\n\nrows_read = \ntotal_secs = \nprint(rows_read, total_secs)\n",
+  check:`_exp_rows = len(_ref())
+_exp_secs = sum(c['handle_secs'] for c in _ref())
+_ok = globals().get('rows_read') == _exp_rows and globals().get('total_secs') == _exp_secs
+_why = '' if _ok else ('Check rows_read: len(rows) counts the rows.' if globals().get('rows_read') != _exp_rows else 'For total_secs, turn each value into a number with int() before adding.')
+_result(_ok, _why, [_exp_rows, round(_exp_secs / 3600, 1)])`,
+  hints:["rows_read = len(rows). For total_secs, add up int(r['handle_secs']) for every row.","rows_read = len(rows)\ntotal_secs = sum(int(r['handle_secs']) for r in rows)"],take:v=>`You read ${v[0]} calls from a file: ${v[1]} hours of talking in total. Reading files is how real analysis starts.`},
+ {t:'A weekly trend',teach:`<p>Put it all together. Build a list with one pass rate per week, in order, then compare the start with the end. <code>range(1, 13)</code> gives the numbers 1 to 12.</p>${pre("for w in range(1, 13):\n    week_calls = [c for c in calls if c['week'] == w]")}`,
+  task:'Make weekly: a list of 12 "resolved" pass rates as percentages (1 decimal), for weeks 1 to 12 in order. Then set before to the average of weeks 1 to 8, and after to the average of weeks 9 to 12.',start:"weekly = []\nfor w in range(1, 13):\n    week_calls = [c for c in calls if c['week'] == w]\n    \n\nbefore = \nafter = \nprint(weekly)\nprint(before, after)\n",
+  check:`_wk = []
+for _w in range(1, 13):
+    _r = [c['resolved'] for c in _ref() if c['week'] == _w]
+    _wk.append(sum(_r) / len(_r) * 100)
+_b = sum(_wk[:8]) / 8
+_a = sum(_wk[8:]) / 4
+_okw = 'weekly' in globals() and isinstance(weekly, list) and len(weekly) == 12 and all(isinstance(x, (int, float)) and abs(x - e) < 0.06 for x, e in zip(weekly, _wk))
+_okb = 'before' in globals() and 'after' in globals() and isinstance(before, (int, float)) and isinstance(after, (int, float)) and abs(before - _b) < 0.1 and abs(after - _a) < 0.1
+_why = '' if (_okw and _okb) else ('weekly should hold 12 percentages, one per week, in order.' if not _okw else 'before is the average of weekly[:8], and after is the average of weekly[8:].')
+_result(_okw and _okb, _why, [round(_b, 1), round(_a, 1), [round(x, 1) for x in _wk]])`,
+  hints:["In the loop, work out the percentage for the week and append it: weekly.append(round(..., 1)). Then before = sum(weekly[:8]) / 8.","    weekly.append(round(sum(c['resolved'] for c in week_calls) / len(week_calls) * 100, 1))\n\nbefore = sum(weekly[:8]) / 8\nafter = sum(weekly[8:]) / 4"],
+  take:v=>`"Resolved" averaged ${v[0]}% in weeks 1 to 8, then ${v[1]}% in weeks 9 to 12. Real drop or just noise? Paste your 12 numbers into the <a href="../control-chart-playground/">Control Chart Playground</a> to find out.`}
+];
+
+// ----- Saved progress (this device only) -----
+let st={i:0,done:[],code:{},hints:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(x&&Number.isInteger(x.i)&&x.i>=0&&x.i<L.length&&Array.isArray(x.done)){st.i=x.i;st.done=x.done.filter(n=>Number.isInteger(n)&&n>=0&&n<L.length);
+    if(x.code&&typeof x.code==='object')Object.keys(x.code).forEach(k=>{if(typeof x.code[k]==='string')st.code[k]=x.code[k].slice(0,8000);});}}catch(e){}
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify({i:st.i,done:st.done,code:st.code}));}catch(e){}},300);}
+
+// ----- Python in a background worker -----
+let worker,readyP,pending=null,seq=0;
+function boot(){
+  if(worker)worker.terminate();
+  worker=new Worker('worker.js',{type:'module'});
+  readyP=new Promise((res,rej)=>{
+    worker.onmessage=e=>{const m=e.data;
+      if(m.type==='ready')res();
+      else if(m.type==='fail')rej(new Error(m.error));
+      else if(m.type==='done'&&pending&&m.id===pending.id){clearTimeout(pending.timer);const p=pending;pending=null;p.resolve(m);}};
+    worker.onerror=ev=>{ev.preventDefault&&ev.preventDefault();rej(new Error(ev.message||'Python could not start.'));};
+  });
+  worker.postMessage({type:'init',callsJson:JSON.stringify(QA_DATA.calls),csv:QA_DATA.csv});
+  readyP.then(()=>{$('loading').hidden=true;setBusy(false);},err=>{$('loading').hidden=false;$('loading').textContent=location.protocol==='file:'
+    ?'This page needs to be opened from a web address, not straight from a file on your computer. Try the live version on GitHub Pages.'
+    :'Python couldn\'t start in this browser. Try a recent version of Chrome, Edge, Firefox or Safari. ('+err.message+')';});
+}
+function runPy(code,check){
+  return readyP.then(()=>new Promise(resolve=>{
+    const id=++seq;
+    pending={id,resolve,timer:setTimeout(()=>{pending=null;boot();resolve({timeout:true});},TIMEOUT)};
+    worker.postMessage({type:'run',id,code,check});
+  }));
+}
+function setBusy(b){$('check').disabled=b;$('run').disabled=b;$('check').textContent=b?'Running…':'Check my answer';}
+
+// Turn Python's error messages into plain English
+function friendly(err){
+  const lines=String(err).trim().split('\n'),last=lines[lines.length-1]||'';
+  const ln=[...String(err).matchAll(/File "<exec>", line (\d+)/g)].pop(),at=ln?` on line ${ln[1]}`:'';
+  const m=last.match(/^(\w+(?:Error|Exception)?): ?(.*)$/),kind=m?m[1]:'',msg=m?m[2]:last;
+  if(kind==='NameError'){const n=(msg.match(/'([^']+)'/)||[])[1];return `Python doesn't know the name "${n||'?'}"${at}. Check the spelling, or create it first with =.`;}
+  if(kind==='IndentationError')return `The spaces at the start of a line don't line up${at}. Lines inside a for, if or def need 4 more spaces than the line above.`;
+  if(kind==='SyntaxError')return `Python couldn't read the code${at}. Check for a missing colon (:) after for, if or def, or a missing bracket or quote.`;
+  if(kind==='KeyError')return `There's no key ${msg}${at}. Check the spelling, for example 'call_type' or 'resolved'.`;
+  if(kind==='TypeError')return `A value is the wrong kind${at}: ${msg}. Text from a file needs int() before you can do maths with it.`;
+  if(kind==='ZeroDivisionError')return `You divided by zero${at}. Is the list you're averaging empty?`;
+  if(kind==='IndexError')return `That position doesn't exist in the list${at}.`;
+  if(kind==='AttributeError')return `${msg}${at}.`;
+  return last+at;
+}
+
+// ----- Page -----
+function renderNav(){
+  $('lessonNav').innerHTML=L.map((l,i)=>`<button role="listitem" data-l="${i}" class="${st.done.includes(i)?'done':''}" ${i===st.i?'aria-current="step"':''} aria-label="Lesson ${i+1}: ${esc(l.t)}${st.done.includes(i)?' (done)':''}" title="${esc(l.t)}">${st.done.includes(i)?'✓':i+1}</button>`).join('');
+  document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>go(+b.dataset.l));
+  const n=st.done.length;$('progress').textContent=n===L.length?`All ${L.length} lessons done. You can write real QA analysis in Python.`:`${n} of ${L.length} lessons done.`;
+}
+function go(i){
+  st.i=Math.max(0,Math.min(L.length-1,i));save();
+  const l=L[st.i];
+  $('lessonNum').textContent=`Lesson ${st.i+1} of ${L.length}`;$('lessonTitle').textContent=l.t;$('teach').innerHTML=l.teach;$('task').textContent=l.task;
+  $('code').value=st.code[st.i]!=null?st.code[st.i]:l.start;
+  $('hints').innerHTML='';$('msg').innerHTML='';$('msg').className='msg';$('outbox').hidden=true;
+  st.hints[st.i]=0;$('hintBtn').textContent='Give me a hint';
+  $('prev').disabled=st.i===0;$('next').textContent=st.i===L.length-1?'Back to lesson 1':'Next lesson →';
+  renderNav();
+}
+async function exec(check){
+  const code=$('code').value,l=L[st.i],msg=$('msg');msg.className='msg';msg.innerHTML='';
+  if(!code.trim()){msg.className='msg err';msg.textContent='Write some code first.';return;}
+  setBusy(true);
+  const r=await runPy(code,check?l.check:null);
+  setBusy(false);
+  $('outbox').hidden=!(r.out&&r.out.trim());$('out').textContent=r.out||'';
+  if(r.timeout){msg.className='msg err';msg.textContent='Your code ran for more than 5 seconds, so it was stopped. Is there a loop that never ends? Python is restarting, which takes a few seconds.';return;}
+  if(!r.ok){msg.className='msg err';msg.textContent=friendly(r.error);return;}
+  if(!check){msg.innerHTML=r.out&&r.out.trim()?'':'<span class="meta">Done. Your code ran, but didn\'t print anything.</span>';return;}
+  let c=r.check||{ok:false,why:'Something went wrong checking this answer.'};
+  if(l.compareOut&&c.ok){const got=(r.out||'').trim().split('\n').map(s=>s.trim()).filter(Boolean),want=c.val;
+    if(got.join('|')!==want.join('|'))c={ok:false,why:got.length!==want.length?`Your code printed ${got.length} line${got.length===1?'':'s'}, but it should print ${want.length}, one call_type per line.`:'The lines don\'t match yet. Print c[\'call_type\'] for each call.'};}
+  if(c.ok){
+    if(!st.done.includes(st.i))st.done.push(st.i);save();renderNav();
+    let take='';try{take=l.take(c.val);}catch(e){}
+    msg.innerHTML=`<p class="take">Correct. ${take}</p>${st.i<L.length-1?'<span class="meta">Ready for the next lesson when you are.</span>':''}`;
+    $('next').focus();
+  }else{msg.className='msg err';msg.textContent='Not quite yet. '+(c.why||'');}
+}
+$('check').onclick=()=>exec(true);
+$('run').onclick=()=>exec(false);
+// In the code box, Tab adds 4 spaces (Python needs them). Esc then Tab moves focus on, for keyboard users.
+let escaped=false;
+$('code').addEventListener('keydown',e=>{
+  if(e.key==='Escape'){escaped=true;return;}
+  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();if(!$('check').disabled)exec(true);return;}
+  if(e.key==='Tab'&&!e.shiftKey&&!escaped){e.preventDefault();const t=e.target,s=t.selectionStart;t.setRangeText('    ',s,t.selectionEnd,'end');st.code[st.i]=t.value;save();return;}
+  escaped=false;
+});
+$('code').addEventListener('input',()=>{st.code[st.i]=$('code').value;save();});
+$('hintBtn').onclick=()=>{
+  const l=L[st.i],n=st.hints[st.i]||0;
+  if(n<l.hints.length){const last=n===l.hints.length-1&&l.hints.length>1;$('hints').innerHTML+=`<div class="hint"><b>${last?'Answer:':'Hint:'}</b> ${last?pre(l.hints[n]):esc(l.hints[n])}</div>`;st.hints[st.i]=n+1;}
+  $('hintBtn').textContent=st.hints[st.i]>=l.hints.length?'No more hints':'Another hint';
+};
+$('prev').onclick=()=>go(st.i-1);
+$('next').onclick=()=>go(st.i===L.length-1?0:st.i+1);
+$('restart').onclick=()=>{setBusy(true);$('loading').hidden=false;$('loading').textContent='Restarting Python…';boot();};
+$('clear').onclick=e=>{const b=e.target;
+  if(!b.dataset.go){b.dataset.go='1';b.textContent='Erase everything? Click again';setTimeout(()=>{if(b.dataset.go){delete b.dataset.go;b.textContent='Erase my progress';}},5000);return;}
+  delete b.dataset.go;b.textContent='Erase my progress';try{localStorage.removeItem(KEY);}catch(_){}st={i:0,done:[],code:{},hints:{}};go(0);};
+
+go(st.i);
+boot();
+</script>
+</body>
+</html>

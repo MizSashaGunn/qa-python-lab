@@ -1,0 +1,16 @@
+Third-party software in this folder
+===================================
+
+Pyodide 314.0.8 (Python 3.14.2 compiled to WebAssembly)
+- Files: pyodide.mjs, pyodide.asm.mjs, pyodide.asm.wasm, python_stdlib.zip, pyodide-lock.json
+- Taken unmodified from the official npm package "pyodide" version 314.0.8.
+- Licence: Mozilla Public License 2.0. See LICENSE-pyodide.txt.
+- Source code: https://github.com/pyodide/pyodide
+
+Python (CPython) 3.14 standard library, included inside python_stdlib.zip and the engine
+- Licence: Python Software Foundation License Version 2 and the related licences. See LICENSE-python.txt.
+- Source code: https://github.com/python/cpython
+
+"Python" is a registered trademark of the Python Software Foundation.
+This project is an independent learning project, not affiliated with or endorsed by the
+Python Software Foundation or the Pyodide project.
